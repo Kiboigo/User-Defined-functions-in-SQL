@@ -1,0 +1,28 @@
+CREATE DATABASE Market;
+CREATE TABLE Products (
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(50),
+    Price DECIMAL(10,2)
+);
+
+SELECT * FROM Products;
+INSERT INTO Products (ProductID, ProductName, Price)
+VALUES
+(1, 'Apples', 20.50),
+(2, 'Bananas', 10.20),
+(3, 'Oranges', 30.00),
+(4, 'Grapes', 40.00);
+CREATE FUNCTION dbo.CalculateDiscount(@price DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+AS
+BEGIN
+    DECLARE @discountedPrice DECIMAL(10,2);
+    SET @discountedPrice = @price * 0.90;
+    RETURN @discountedPrice;
+END;
+SELECT 
+    ProductID,
+    ProductName,
+    Price AS OriginalPrice,
+    dbo.CalculateDiscount(Price) AS DiscountedPrice
+FROM Products;
